@@ -377,3 +377,13 @@
     if(ev&&!ta.value){ta.value='Event: '+ev+(p.get('when')?' ('+p.get('when')+')':'')+'\nWhat I need: ';}
   }
 })();
+
+/* lazy images fade in instead of popping out of a black box */
+(function(){
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(i){
+    var ok=function(){i.classList.add('loaded')};
+    if(i.complete) ok(); else {i.addEventListener('load',ok);i.addEventListener('error',ok);}
+  });
+  setTimeout(function(){document.querySelectorAll('img[loading="lazy"]:not(.loaded)').forEach(function(i){ if(i.complete) i.classList.add('loaded'); });},4000);
+})();

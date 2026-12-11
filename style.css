@@ -1430,3 +1430,30 @@ html body :is(h3,h4) em{font-weight:650}
 .press-strip a{display:inline-block;color:inherit;transition:color .25s,transform .25s}
 .press-strip a:hover{color:var(--fg);transform:translateY(-2px)}
 a,button{-webkit-tap-highlight-color:transparent}
+
+/* selected work + tiered proof */
+.cases{max-width:1300px;margin:0 auto;padding:7rem 2rem 4rem}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.case-card{display:flex;flex-direction:column;background:var(--bg-3);border:1px solid var(--line);border-radius:22px;padding:2rem 1.8rem;color:var(--fg);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.case-card:hover{transform:translateY(-5px);border-color:var(--rosso);opacity:1}
+.case-tag{font-size:.84rem;font-weight:600;color:var(--rosso-text);margin-bottom:.8rem}
+.case-card h3{font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:1.4rem}
+.case-card dl{display:flex;flex-direction:column;gap:1.1rem;flex:1}
+.case-card dt{font-size:.8rem;font-weight:600;color:var(--fg-dim);margin-bottom:.2rem}
+.case-card dd{font-size:.98rem;line-height:1.55;color:var(--fg-soft)}
+.case-link{margin-top:1.6rem;font-weight:600;font-size:.95rem;color:var(--rosso-text);transition:transform .3s}
+.case-card:hover .case-link{transform:translateX(4px);color:var(--fg)}
+.proof{padding:5rem 2rem 4rem;text-align:center}
+.proof-top{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem 3.2rem;margin-bottom:2.2rem}
+.proof-top a{font-size:clamp(1.5rem,3.2vw,2.5rem);font-weight:700;letter-spacing:-.035em;color:var(--fg);transition:color .25s,transform .25s}
+.proof-top a:hover{color:var(--rosso-text);transform:translateY(-2px)}
+.proof-more{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:.6rem 1.8rem}
+.proof-more-label{font-size:.85rem;font-weight:600;color:var(--fg-muted)}
+.proof-more a{font-size:1.05rem;font-weight:500;color:var(--fg-dim);transition:color .25s}
+.proof-more a:hover{color:var(--fg)}
+@media(max-width:920px){.case-grid{grid-template-columns:1fr}.cases{padding:5rem 1.4rem 3rem}}
+
+/* image loading: no black boxes */
+img{background:var(--bg-3)}
+.js img[loading="lazy"]{opacity:0;transition:opacity .7s ease}
+.js img[loading="lazy"].loaded{opacity:1}
