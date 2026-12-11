@@ -193,7 +193,7 @@
       var t = fig ? fig.querySelector('.figcap-title') : null;
       var m = fig ? fig.querySelector('.figcap-meta') : null;
       return {
-        src: image.currentSrc || image.src,
+        src: image.currentSrc || image.getAttribute('src') || image.src,
         alt: image.alt || '',
         caption: t ? t.textContent.trim() : '',
         meta: m ? m.textContent.trim() : ''
@@ -225,8 +225,13 @@
     if(!items.length) return;
     index = (index + d + items.length) % items.length; render();
   }
-  document.querySelectorAll('.event-gallery figure img').forEach(function(gi){
-    gi.addEventListener('click', function(e){ e.preventDefault(); open(gi); });
+  document.querySelectorAll('.event-gallery figure').forEach(function(fig){
+    var gi = fig.querySelector('img'); if(!gi) return;
+    fig.style.cursor = 'zoom-in';
+    fig.addEventListener('click', function(e){
+      if(e.target.closest('a,button')) return;
+      e.preventDefault(); open(gi);
+    });
   });
   closeBtn.addEventListener('click', close);
   if(prevBtn) prevBtn.addEventListener('click', function(e){ e.stopPropagation(); show(-1); });
